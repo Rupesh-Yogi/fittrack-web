@@ -1,0 +1,18 @@
+# runs every time i push to main
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+# CI - check app.js has no syntax errors
+- script: node --check JS/app.js
+  displayName: 'check app.js'
+
+# CD - upload the site files to the $web container
+- script: |
+    az storage blob upload --account-name fittrackstorage712 --account-key $(STORAGE_KEY) --container-name '$web' --file index.html --name index.html --overwrite
+    az storage blob upload-batch --account-name fittrackstorage712 --account-key $(STORAGE_KEY) --destination '$web' --destination-path CSS --source CSS --overwrite
+    az storage blob upload-batch --account-name fittrackstorage712 --account-key $(STORAGE_KEY) --destination '$web' --destination-path JS --source JS --overwrite
+  displayName: 'deploy to static website'
