@@ -232,6 +232,14 @@
 
       <footer>&copy; 2026 FitTrack Progress &middot; Photos are private: only the client and their trainer can view them  – deployed by pipeline.</footer>
     </div>
-
+  <!-- app insights - tracks page views, ajax calls and errors -->
+  <script src="https://js.monitor.azure.com/scripts/b/ai.3.gbl.min.js"></script>
+  <script>
+    var appInsights = new Microsoft.ApplicationInsights.ApplicationInsights({
+      config: { connectionString: "InstrumentationKey=5b056389-2d02-451c-a258-761788563415;IngestionEndpoint=https://spaincentral-0.in.applicationinsights.azure.com/;LiveEndpoint=https://spaincentral.livediagnostics.monitor.azure.com/;ApplicationId=fadaef77-6f67-4da9-b414-11316740fde9" }
+    });
+    appInsights.loadAppInsights();
+    appInsights.trackPageView();
+  </script>
   </body>
 </html>
