@@ -226,6 +226,20 @@
             <button type="button" id="saveFeedback" class="btn btn-primary">SAVE FEEDBACK</button>
             <button type="button" id="deletePhoto" class="btn btn-outline-danger">DELETE</button>
             <div id="detailMsg" class="mt-2" style="font-size: 10pt;"></div>
+            
+            <!-- ai translator: translate notes + feedback -->
+            <div class="d-flex gap-2 mt-3">
+              <select id="langSelect" class="form-select" style="max-width: 180px;">
+                <option value="fr">French</option>
+                <option value="es">Spanish</option>
+                <option value="pl">Polish</option>
+                <option value="hi">Hindi</option>
+                <option value="ne">Nepali</option>
+                <option value="en">English</option>
+              </select>
+              <button type="button" id="translateBtn" class="btn btn-outline-secondary">TRANSLATE</button>
+            </div>
+            <p id="translatedText" class="mt-2"></p>
           </div>
         </div>
       </div>
