@@ -24,6 +24,7 @@ $(document).ready(function () {
   $("#filterClient, #filterWeek").change(showGallery);
   $("#saveFeedback").click(saveFeedback);
   $("#deletePhoto").click(deletePhoto);
+  $("#translateBtn").click(translatePhoto);
 
   // remove the red message once the user starts typing
   $("#clientID, #clientName").on("input", function () {
@@ -164,6 +165,7 @@ function openPhoto(trainerID, id) {
   $("#detailPanel").show();
   $("#detailMsg").text("Loading...");
   $("#detailPhoto").attr("src", "");
+  $("#translatedText").html("");
 
   $.ajax({
     url: photoUrl(RIPS1, RIPS2, trainerID, id),
@@ -187,6 +189,32 @@ function openPhoto(trainerID, id) {
     error: function (xhr, status, err) {
       console.error("Error opening photo:", status, err, xhr?.responseText);
       $("#detailMsg").text("Could not load this photo.");
+    },
+  });
+}
+
+// === RIPS + translator: translate notes and feedback ===
+function translatePhoto() {
+  if (!current) return;
+
+  const lang = $("#langSelect").val();
+  $("#translatedText").text("Translating...");
+
+  // same rips call, just with &lang= on the end
+  $.ajax({
+    url: photoUrl(RIPS1, RIPS2, current.trainerID, current.id) + "&lang=" + lang,
+    type: "GET",
+    dataType: "json",
+    success: function (data) {
+      console.log("Translated:", data);
+      $("#translatedText").html(
+        "<b>Notes:</b> " + escapeHtml(data.notesTranslated || "(none)") +
+        "<br><b>Feedback:</b> " + escapeHtml(data.feedbackTranslated || "(none)")
+      );
+    },
+    error: function (xhr, status, err) {
+      console.error("Translate failed:", status, err, xhr?.responseText);
+      $("#translatedText").text("Could not translate.");
     },
   });
 }
